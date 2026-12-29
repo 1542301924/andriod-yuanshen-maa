@@ -1,0 +1,51 @@
+{
+  "_说明": "通用节点示例：可直接在流水线里复用。",
+  "StartApp_Genshin": {
+    "recognition": "DirectHit",
+    "action": { "type": "StartApp" },
+    "post_delay": 8000,
+    "next": []
+  },
+  "ClosePopup": {
+    "recognition": { "type": "TemplateMatch", "param": { "template": "btn_close", "threshold": 0.75 } },
+    "action": { "type": "Click" },
+    "post_delay": 600,
+    "next": []
+  },
+  "OpenPaimonMenu": {
+    "recognition": { "type": "TemplateMatch", "param": { "template": "paimon_menu", "threshold": 0.75 } },
+    "action": { "type": "Click" },
+    "post_delay": 1200,
+    "next": []
+  },
+  "OpenHandbook": {
+    "recognition": { "type": "TemplateMatch", "param": { "template": "menu_handbook", "threshold": 0.75 } },
+    "action": { "type": "Click" },
+    "post_delay": 1500,
+    "next": []
+  },
+  "SwitchToCommissionTab": {
+    "recognition": { "type": "TemplateMatch", "param": { "template": "handbook_tab_commission", "threshold": 0.75 } },
+    "action": { "type": "Click" },
+    "post_delay": 1000,
+    "next": []
+  },
+  "CheckResin": {
+    "recognition": { "type": "OCR", "param": { "roi": "@resin_count" } },
+    "action": { "type": "DoNothing" },
+    "timeout": 3000,
+    "next": []
+  },
+  "WaitStable": {
+    "recognition": "DirectHit",
+    "action": { "type": "DoNothing" },
+    "pre_wait_freezes": 800,
+    "post_delay": 500,
+    "next": []
+  },
+  "Stop": {
+    "recognition": "DirectHit",
+    "action": { "type": "StopTask" },
+    "next": []
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "Task_DailyReward": {
+    "recognition": "DirectHit",
+    "action": { "type": "Custom", "param": { "name": "task_daily_reward" } },
+    "timeout": 120000,
+    "next": []
+  },
+  "Task_Commission": {
+    "recognition": "DirectHit",
+    "action": { "type": "Custom", "param": { "name": "task_commission" } },
+    "timeout": 900000,
+    "next": []
+  },
+  "Task_Expedition": {
+    "recognition": "DirectHit",
+    "action": { "type": "Custom", "param": { "name": "task_expedition" } },
+    "timeout": 300000,
+    "next": []
+  },
+  "Task_Leyline": {
+    "recognition": "DirectHit",
+    "action": { "type": "Custom", "param": { "name": "task_leyline" } },
+    "timeout": 900000,
+    "next": []
+  },
+  "Task_Domain": {
+    "recognition": "DirectHit",
+    "action": { "type": "Custom", "param": { "name": "task_domain" } },
+    "timeout": 3600000,
+    "next": []
+  },
+  "Task_Crafting": {
+    "recognition": "DirectHit",
+    "action": { "type": "Custom", "param": { "name": "task_crafting" } },
+    "timeout": 300000,
+    "next": []
+  },
+  "Task_Daily": {
+    "recognition": "DirectHit",
+    "action": { "type": "Custom", "param": { "name": "task_daily" } },
+    "timeout": 7200000,
+    "next": []
+  }
+}

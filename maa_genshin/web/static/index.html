@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Maa 原神日常助手</title>
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">M</span>
+    <div>
+      <h1>原神日常助手</h1>
+      <p class="sub">本地运行 · MaaFramework 架构 · 安卓手机端</p>
+    </div>
+  </div>
+  <div class="conn">
+    <span id="conn-dot" class="dot"></span>
+    <span id="conn-text">未连接设备</span>
+    <input id="device-input" placeholder="设备序列号（可留空）" />
+    <button id="btn-connect" class="btn ghost">连接</button>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="console">控制台</button>
+  <button class="tab" data-tab="calibrate">校准坐标</button>
+  <button class="tab" data-tab="capture">采集模板</button>
+  <button class="tab" data-tab="logs">日志</button>
+  <button class="tab" data-tab="help">使用说明</button>
+</nav>
+
+<main>
+  <!-- 控制台 -->
+  <section class="panel active" id="panel-console">
+    <div class="grid">
+      <div class="card">
+        <h2>日常项目</h2>
+        <p class="hint">勾选要执行的日常，点击「开始清理」。运行中会实时截图，可在手机上看进度。</p>
+        <ul id="task-list" class="task-list"></ul>
+        <div class="row">
+          <button id="btn-run" class="btn primary">开始清理</button>
+          <button id="btn-stop" class="btn danger" disabled>停止</button>
+          <button id="btn-refresh-shot" class="btn ghost">刷新截图</button>
+          <button id="btn-launch" class="btn ghost">启动游戏</button>
+          <select id="pkg-select" class="input" style="width:auto"></select>
+        </div>
+        <div class="status-line">
+          状态：<b id="task-status">空闲</b>
+          <span id="task-current" class="muted"></span>
+        </div>
+      </div>
+      <div class="card">
+        <h2>实时画面</h2>
+        <div class="shot-wrap"><img id="shot" alt="设备画面" /></div>
+        <p class="hint">手机端请保持游戏横屏、后台常驻（关闭自动锁屏与省电优化）。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 校准 -->
+  <section class="panel" id="panel-calibrate">
+    <div class="grid">
+      <div class="card">
+        <h2>截图标注</h2>
+        <p class="hint" id="cal-hint">先在右侧点选一个要标定的项目，然后在这张图上点击（坐标）或拖拽（区域）。</p>
+        <div class="shot-wrap tall"><canvas id="cal-canvas"></canvas></div>
+        <div class="row">
+          <button id="btn-cal-save" class="btn primary" disabled>保存当前标注</button>
+          <button id="btn-cal-undo" class="btn ghost" disabled>撤销</button>
+          <button id="btn-cal-refresh" class="btn ghost">刷新截图</button>
+        </div>
+      </div>
+      <div class="card scroll">
+        <h2>布局项目</h2>
+        <input id="cal-filter" class="input" placeholder="搜索项目" />
+        <ul id="cal-list" class="entry-list"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 模板采集 -->
+  <section class="panel" id="panel-capture">
+    <div class="grid">
+      <div class="card">
+        <h2>框选模板</h2>
+        <p class="hint" id="cap-hint">在右侧选择要采集的模板名，然后在这张图上拖拽框选，保存为找图素材。</p>
+        <div class="shot-wrap tall"><canvas id="cap-canvas"></canvas></div>
+        <div class="row">
+          <button id="btn-cap-save" class="btn primary" disabled>保存模板</button>
+          <button id="btn-cap-refresh" class="btn ghost">刷新截图</button>
+        </div>
+      </div>
+      <div class="card scroll">
+        <h2>模板清单</h2>
+        <input id="cap-filter" class="input" placeholder="搜索模板" />
+        <ul id="cap-list" class="entry-list"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 日志 -->
+  <section class="panel" id="panel-logs">
+    <div class="card scroll log-card">
+      <div class="row">
+        <button id="btn-log-clear" class="btn ghost">清空</button>
+        <label class="check"><input type="checkbox" id="log-auto" checked /> 自动滚动</label>
+      </div>
+      <pre id="log"></pre>
+    </div>
+  </section>
+
+  <!-- 说明 -->
+  <section class="panel" id="panel-help">
+    <div class="card scroll help">
+      <h2>第一次使用</h2>
+      <ol>
+        <li><b>装 adb</b>：下载 platform-tools，把 <code>adb</code> 加进 PATH；手机开启「开发者选项 → USB 调试 / 无线调试」并授权。</li>
+        <li><b>连设备</b>：在顶部填序列号（无线调试填 <code>192.168.x.x:5555</code>），点「连接」。</li>
+        <li><b>装依赖</b>：<code>pip install -r requirements.txt</code>（opencv、numpy、flask，OCR 可选装 rapidocr）。</li>
+        <li><b>标定坐标</b>：切到「校准坐标」，把手机切到对应界面，逐项点选/框选。</li>
+        <li><b>采集模板</b>：切到「采集模板」，在对应界面框选按钮，存成模板。</li>
+        <li><b>开跑</b>：回「控制台」勾选日常项目，点「开始清理」。</li>
+      </ol>
+      <h2>常见问题</h2>
+      <ul>
+        <li><b>点不准</b>：分辨率或游戏缩放不同 → 重新标定；模板不匹配 → 重新采集，裁剪范围要小而准。</li>
+        <li><b>找不到元素</b>：多数步骤找不到模板时会跳过并在日志里提示，补齐模板即可。</li>
+        <li><b>游戏包名</b>：国服 <code>com.miHoYo.Yuanshen</code>，国际服 <code>com.miHoYo.GenshinImpact</code>，亚服 <code>com.miHoYo.hkrpg</code>，可在「采集模板」页顶部改。</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

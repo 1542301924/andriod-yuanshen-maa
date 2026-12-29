@@ -1,0 +1,17 @@
+{
+  "app_package": "com.miHoYo.Yuanshen",
+  "app_packages": {
+    "国服（米游社）": "com.miHoYo.Yuanshen",
+    "国际服": "com.miHoYo.GenshinImpact",
+    "亚服": "com.miHoYo.hkrpg",
+    "测试服": "com.miHoYo.bh3"
+  },
+  "reference_resolution": [
+    1920,
+    1080
+  ],
+  "rate_limit": 400,
+  "adb_path": "",
+  "device": "",
+  "log_level": "info"
+}
