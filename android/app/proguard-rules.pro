@@ -1,0 +1,3 @@
+-keep class moe.shizuku.** { *; }
+-keep class ai.onnxruntime.** { *; }
+-keep class org.opencv.** { *; }
